@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "wt-lab6-6minimalapi-shkred": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "PORT": "10000"
+      }
+    }
+  }
+}

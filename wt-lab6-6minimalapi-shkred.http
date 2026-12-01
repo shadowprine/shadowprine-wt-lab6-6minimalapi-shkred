@@ -1,0 +1,79 @@
+@host = http://localhost:10000
+
+### Проверка приложения
+GET {{host}}/
+
+### Информация об API
+GET {{host}}/api/info
+
+### OpenAPI
+GET {{host}}/openapi/v1.json
+
+### Все музыкальные треки
+GET {{host}}/api/tracks
+
+### Существующий трек
+GET {{host}}/api/tracks/1
+
+### Несуществующий трек — 404 Not Found
+GET {{host}}/api/tracks/999
+
+### Поиск по исполнителю
+GET {{host}}/api/tracks?search=Neon%20Horizon
+
+### Создание трека — 201 Created, сервер назначает Id=8
+POST {{host}}/api/tracks
+Content-Type: application/json
+
+{
+  "title": "Midnight Walk",
+  "artistName": "Neon Horizon",
+  "albumTitle": "Midnight Walk",
+  "genre": "Electronic",
+  "durationSeconds": 198,
+  "releaseYear": 2026,
+  "trackType": "Студийная запись",
+  "coverImage": "/images/covers/default.svg",
+  "isAvailable": true
+}
+
+### Некорректное создание — 400 Bad Request
+POST {{host}}/api/tracks
+Content-Type: application/json
+
+{
+  "title": "",
+  "artistName": "",
+  "albumTitle": "",
+  "genre": "",
+  "durationSeconds": 0,
+  "releaseYear": 1900,
+  "trackType": "Студийная запись",
+  "coverImage": "/images/covers/default.svg",
+  "isAvailable": true
+}
+
+### Изменение созданного трека — 200 OK
+PUT {{host}}/api/tracks/8
+Content-Type: application/json
+
+{
+  "title": "Midnight Walk (Updated)",
+  "artistName": "Neon Horizon",
+  "albumTitle": "Midnight Walk",
+  "genre": "Electronic",
+  "durationSeconds": 205,
+  "releaseYear": 2026,
+  "trackType": "Студийная запись",
+  "coverImage": "/images/covers/default.svg",
+  "isAvailable": true
+}
+
+### Проверка изменения
+GET {{host}}/api/tracks/8
+
+### Удаление созданного трека — 204 No Content
+DELETE {{host}}/api/tracks/8
+
+### Проверка удаления — 404 Not Found
+GET {{host}}/api/tracks/8
