@@ -8,7 +8,7 @@ REST API для предметной области «Музыкальный с�
 - ASP.NET Core Minimal API;
 - JSON для передачи данных;
 - единое временное хранилище `TrackStore` в памяти;
-- OpenAPI через `Microsoft.AspNetCore.OpenApi`;
+- OpenAPI через `Swashbuckle.AspNetCore`, совместимый с .NET 8;
 - Docker и Render Web Service.
 
 PostgreSQL, Entity Framework Core, ORM и другие СУБД в WT-6 не используются. Данные сбрасываются после перезапуска процесса.
@@ -65,6 +65,8 @@ dotnet run --no-launch-profile
 ```powershell
 powershell -ExecutionPolicy Bypass -File ..\Automation\Verify-Api.ps1
 ```
+Сценарий выполняет 12 проверок, включая полный цикл POST → PUT → DELETE,
+статусы 200/201/204/400/404 и документ `/openapi/v1.json`.
 
 ## Docker
 ```powershell
