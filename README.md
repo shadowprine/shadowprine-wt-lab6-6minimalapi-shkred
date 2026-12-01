@@ -74,5 +74,5 @@ docker build -t wt-lab6-6minimalapi-shkred .
 docker run --rm -p 10000:10000 wt-lab6-6minimalapi-shkred
 ```
 
-GitHub: `https://github.com/shadowprine/wt-lab6-6minimalapi-shkred`
+GitHub: `https://github.com/shadowprine/shadowprine-wt-lab6-6minimalapi-shkred`
 Render: `https://wt-lab6-6minimalapi-shkred.onrender.com` (адрес подтвердить после создания сервиса).
